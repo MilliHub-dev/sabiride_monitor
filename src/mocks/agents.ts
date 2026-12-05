@@ -96,7 +96,7 @@ let runs: Run[] = [
     started_by: null,
     actions: [{ kind: 'team_email', id: null, label: "Emailed the team 'Sabi Ride: yesterday in brief' (4 sent)", at: ago(2.95) }],
     turns: 1,
-    model: 'nvidia/nemotron-3-super-120b-a12b',
+    model: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
     tokens: 6120,
     error: null,
     created_at: ago(3),
@@ -113,7 +113,7 @@ let runs: Run[] = [
     started_by: null,
     actions: [],
     turns: 1,
-    model: 'nvidia/nemotron-3-super-120b-a12b',
+    model: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
     tokens: 0,
     error: 'NVIDIA took too long to answer. Try again in a minute.',
     created_at: ago(27),
@@ -167,11 +167,11 @@ function finishLater(runId: string, agent: Agent, text: string) {
 export const agentsMock = {
   async settings(): Promise<AgentSettings> {
     await guard();
-    return wait({ configured: true, model: 'nvidia/nemotron-3-super-120b-a12b', daily_limit: 100, used_today: used, tools: TOOLS });
+    return wait({ configured: true, model: 'nvidia/nemotron-3.5-super-vl-120b-a12b', daily_limit: 100, used_today: used, tools: TOOLS });
   },
   async test() {
     await guard();
-    return wait({ ok: true, model: 'nvidia/nemotron-3-super-120b-a12b', message: 'Connected. The model replied: ready' }, 900);
+    return wait({ ok: true, model: 'nvidia/nemotron-3.5-super-vl-120b-a12b', message: 'Connected. The model replied: ready' }, 900);
   },
   async list() {
     await guard();
@@ -226,7 +226,7 @@ export const agentsMock = {
       run = { ...cur, status: 'running', turns: cur.turns + 1, steps: [...(cur.steps ?? []), step], started_by: me.name ?? 'You' };
       runs = runs.map((r) => (r.id === runId ? run : r));
     } else {
-      run = { id: `run-${++seq}`, agent: { id: agent.id, name: agent.name }, trigger: 'chat', status: 'running', started_by: me.name ?? 'You', actions: [], turns: 1, model: 'nvidia/nemotron-3-super-120b-a12b', tokens: 0, error: null, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), summary: '', asked: message.slice(0, 200), steps: [step] };
+      run = { id: `run-${++seq}`, agent: { id: agent.id, name: agent.name }, trigger: 'chat', status: 'running', started_by: me.name ?? 'You', actions: [], turns: 1, model: 'nvidia/nemotron-3.5-super-vl-120b-a12b', tokens: 0, error: null, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), summary: '', asked: message.slice(0, 200), steps: [step] };
       runs = [run, ...runs];
     }
     finishLater(run.id, agent, message);
@@ -237,7 +237,7 @@ export const agentsMock = {
     const agent = agents.find((x) => x.id === agentId);
     if (!agent) return fail('Agent not found.', 404);
     used += 1;
-    const run: Run = { id: `run-${++seq}`, agent: { id: agent.id, name: agent.name }, trigger: 'manual', status: 'running', started_by: me.name ?? 'You', actions: [], turns: 1, model: 'nvidia/nemotron-3-super-120b-a12b', tokens: 0, error: null, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), summary: '', asked: '', steps: [{ type: 'schedule', text: 'Run now', at: new Date().toISOString() }] };
+    const run: Run = { id: `run-${++seq}`, agent: { id: agent.id, name: agent.name }, trigger: 'manual', status: 'running', started_by: me.name ?? 'You', actions: [], turns: 1, model: 'nvidia/nemotron-3.5-super-vl-120b-a12b', tokens: 0, error: null, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), summary: '', asked: '', steps: [{ type: 'schedule', text: 'Run now', at: new Date().toISOString() }] };
     runs = [run, ...runs];
     finishLater(run.id, agent, 'figures');
     return wait(run);

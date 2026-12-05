@@ -44,6 +44,24 @@ function ToolStep({ s }: { s: Extract<Step, { type: 'tool' }> }) {
   );
 }
 
+/** Models sometimes slip into markdown: show **bold** as bold and drop heading marks. */
+function Rich({ text }: { text: string }) {
+  const clean = text.replace(/^#{1,6}\s+/gm, '');
+  return (
+    <>
+      {clean.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
+        part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
+          <strong key={i} style={{ fontWeight: 600 }}>
+            {part.slice(2, -2)}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 function Bubble({ s }: { s: Step }) {
   if (s.type === 'tool') return <ToolStep s={s} />;
   if (s.type === 'schedule')
@@ -55,7 +73,7 @@ function Bubble({ s }: { s: Step }) {
   const mine = s.type === 'you';
   return (
     <div style={{ display: 'flex', justifyContent: mine ? 'flex-end' : 'flex-start', margin: '10px 0' }}>
-      <div style={{ maxWidth: '78%', padding: '10px 14px', borderRadius: 16, borderBottomRightRadius: mine ? 4 : 16, borderBottomLeftRadius: mine ? 16 : 4, background: mine ? '#111' : 'var(--color-surface)', color: mine ? '#fff' : 'inherit', border: mine ? 'none' : '1px solid var(--color-border)', fontSize: 14, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{s.text}</div>
+      <div style={{ maxWidth: '78%', padding: '10px 14px', borderRadius: 16, borderBottomRightRadius: mine ? 4 : 16, borderBottomLeftRadius: mine ? 16 : 4, background: mine ? '#111' : 'var(--color-surface)', color: mine ? '#fff' : 'inherit', border: mine ? 'none' : '1px solid var(--color-border)', fontSize: 14, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>{mine ? s.text : <Rich text={s.text} />}</div>
     </div>
   );
 }
