@@ -19,14 +19,16 @@ interface Props {
   search: string;
   onSearchChange: (value: string) => void;
   searchPlaceholder?: string;
-  state: string;
-  onStateChange: (value: string) => void;
+  /** Leave the three state props out to hide the State dropdown. */
+  state?: string;
+  onStateChange?: (value: string) => void;
   /** States seen in the current result set, so the list stays relevant. */
-  stateOptions: string[];
-  dateFrom: string;
-  onDateFromChange: (value: string) => void;
-  dateTo: string;
-  onDateToChange: (value: string) => void;
+  stateOptions?: string[];
+  /** Leave the four date props out to hide the From / To fields. */
+  dateFrom?: string;
+  onDateFromChange?: (value: string) => void;
+  dateTo?: string;
+  onDateToChange?: (value: string) => void;
   extras?: SelectFilter[];
   onReset: () => void;
   children?: ReactNode;
@@ -99,20 +101,22 @@ export default function FilterBar({
         />
       </Field>
 
-      <Field label="State">
-        <select
-          value={state}
-          onChange={(e) => onStateChange(e.target.value)}
-          style={{ ...fieldStyle, minWidth: 140 }}
-        >
-          <option value="">All states</option>
-          {stateOptions.map((s) => (
-            <option key={s} value={s}>
-              {s}
-            </option>
-          ))}
-        </select>
-      </Field>
+      {onStateChange && (
+        <Field label="State">
+          <select
+            value={state ?? ''}
+            onChange={(e) => onStateChange(e.target.value)}
+            style={{ ...fieldStyle, minWidth: 140 }}
+          >
+            <option value="">All states</option>
+            {(stateOptions ?? []).map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </Field>
+      )}
 
       {extras.map((extra) => (
         <Field key={extra.label} label={extra.label}>
@@ -130,23 +134,27 @@ export default function FilterBar({
         </Field>
       ))}
 
-      <Field label="From">
-        <input
-          type="date"
-          value={dateFrom}
-          onChange={(e) => onDateFromChange(e.target.value)}
-          style={fieldStyle}
-        />
-      </Field>
+      {onDateFromChange && onDateToChange && (
+        <>
+          <Field label="From">
+            <input
+              type="date"
+              value={dateFrom ?? ''}
+              onChange={(e) => onDateFromChange(e.target.value)}
+              style={fieldStyle}
+            />
+          </Field>
 
-      <Field label="To">
-        <input
-          type="date"
-          value={dateTo}
-          onChange={(e) => onDateToChange(e.target.value)}
-          style={fieldStyle}
-        />
-      </Field>
+          <Field label="To">
+            <input
+              type="date"
+              value={dateTo ?? ''}
+              onChange={(e) => onDateToChange(e.target.value)}
+              style={fieldStyle}
+            />
+          </Field>
+        </>
+      )}
 
       {children}
 

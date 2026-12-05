@@ -156,7 +156,7 @@ export default function AssignModal({ ride, onClose, onAssigned }: Props) {
               color: 'var(--color-text-secondary)',
               fontSize: 13,
               fontWeight: 500,
-              fontFamily: 'Space Grotesk, sans-serif',
+              fontFamily: 'Outfit, sans-serif',
               cursor: 'pointer',
             }}
           >
@@ -173,7 +173,7 @@ export default function AssignModal({ ride, onClose, onAssigned }: Props) {
               color: selectedId ? '#fff' : 'var(--color-text-muted)',
               fontSize: 13,
               fontWeight: 600,
-              fontFamily: 'Space Grotesk, sans-serif',
+              fontFamily: 'Outfit, sans-serif',
               cursor: selectedId && !loading ? 'pointer' : 'not-allowed',
               transition: 'var(--transition)',
             }}

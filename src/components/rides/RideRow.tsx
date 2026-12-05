@@ -1,3 +1,4 @@
+import { PERM, useCan } from '../../hooks/useCan';
 import type { Ride } from '../../types';
 import StatusBadge from '../ui/StatusBadge';
 import { formatNaira, formatTime } from '../../utils/format';
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export default function RideRow({ ride, onAssign }: Props) {
+  const canAssign = useCan()(PERM.assign);
   const isPending = ride.status === 'pending';
   const isActive = ride.status === 'accepted' || ride.status === 'active';
   const shortId = ride.id.slice(-5).toUpperCase();
@@ -92,7 +94,7 @@ export default function RideRow({ ride, onAssign }: Props) {
 
       {/* Action */}
       <td style={{ padding: '12px 16px' }}>
-        {isPending && (
+        {isPending && canAssign && (
           <button
             onClick={onAssign}
             style={{
@@ -103,7 +105,7 @@ export default function RideRow({ ride, onAssign }: Props) {
               color: '#fff',
               fontSize: 12,
               fontWeight: 600,
-              fontFamily: 'Space Grotesk, sans-serif',
+              fontFamily: 'Outfit, sans-serif',
               cursor: 'pointer',
               whiteSpace: 'nowrap',
               transition: 'var(--transition)',

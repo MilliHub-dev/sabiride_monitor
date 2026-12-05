@@ -1,3 +1,4 @@
+import { PERM, useCan } from '../hooks/useCan';
 import { useMemo, useState } from 'react';
 import { useRideStore } from '../store/useRideStore';
 import RidesTable from '../components/rides/RidesTable';
@@ -17,6 +18,7 @@ const FILTERS: { label: string; value: StatusFilter }[] = [
 const PAGE_SIZE = 20;
 
 export default function Rides() {
+  const canAssign = useCan()(PERM.assign);
   const rides = useRideStore((s) => s.rides);
   const pendingRides = useRideStore((s) => s.pendingRides);
   const updateRide = useRideStore((s) => s.updateRide);
@@ -69,10 +71,7 @@ export default function Rides() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, color: 'var(--color-text-primary)' }}>
-            Rides
-          </h1>
-          <p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--color-text-secondary)' }}>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--color-text-secondary)' }}>
             {filteredRides.length > 0 ? `${filteredRides.length} total` : ''}
             {pendingRides.length > 0 && (
               <span style={{ marginLeft: 8, color: 'var(--color-danger)', fontWeight: 600 }}>
@@ -96,7 +95,7 @@ export default function Rides() {
             borderRadius: 'var(--border-radius-sm)',
             color: 'var(--color-text-primary)',
             fontSize: 13,
-            fontFamily: 'Space Grotesk, sans-serif',
+            fontFamily: 'Outfit, sans-serif',
             outline: 'none',
           }}
           onFocus={(e) => (e.target.style.borderColor = 'var(--color-primary)')}
@@ -124,7 +123,7 @@ export default function Rides() {
                 color: isActive ? '#fff' : 'var(--color-text-secondary)',
                 fontSize: 13,
                 fontWeight: 500,
-                fontFamily: 'Space Grotesk, sans-serif',
+                fontFamily: 'Outfit, sans-serif',
                 cursor: 'pointer',
                 transition: 'var(--transition)',
               }}
@@ -186,7 +185,7 @@ export default function Rides() {
       )}
 
       {/* Assign modal */}
-      {assigningRide && (
+      {assigningRide && canAssign && (
         <AssignModal
           ride={assigningRide}
           onClose={() => setAssigningRide(null)}
@@ -205,7 +204,7 @@ function paginationBtnStyle(disabled: boolean): React.CSSProperties {
     borderRadius: 'var(--border-radius-sm)',
     color: disabled ? 'var(--color-text-muted)' : 'var(--color-text-secondary)',
     fontSize: 13,
-    fontFamily: 'Space Grotesk, sans-serif',
+    fontFamily: 'Outfit, sans-serif',
     cursor: disabled ? 'not-allowed' : 'pointer',
   };
 }

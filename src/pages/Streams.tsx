@@ -20,10 +20,7 @@ export default function Streams() {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, color: 'var(--color-text-primary)' }}>
-            Live Streams
-          </h1>
-          <p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--color-text-secondary)' }}>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--color-text-secondary)' }}>
             {`${streams.length} active`}
           </p>
         </div>

@@ -12,6 +12,9 @@ interface StaffLoginResponse {
   role: string;
   is_active: boolean;
   new_staff: boolean;
+  admin_role?: { id: string; name: string; is_owner: boolean } | null;
+  permissions?: string[];
+  is_superuser?: boolean;
 }
 
 export interface LoginResponse {
@@ -37,7 +40,7 @@ export const login = async (
     throw new Error('Could not reach the server. Check your connection.');
   }
 
-  const { access_token, refresh_token, staff_id, first_name, last_name, email: userEmail } = res.data;
+  const { access_token, refresh_token, staff_id, first_name, last_name, email: userEmail, admin_role, permissions, is_superuser } = res.data;
 
   return {
     data: {
@@ -47,6 +50,9 @@ export const login = async (
         id: staff_id,
         email: userEmail,
         name: `${first_name} ${last_name}`.trim(),
+        role: admin_role ?? null,
+        permissions: permissions ?? [],
+        isSuperuser: !!is_superuser,
       },
     },
   };

@@ -25,6 +25,11 @@ interface Props<T> {
   totalPages: number;
   count: number;
   onPageChange: (page: number) => void;
+  /** Click a row to open it. */
+  onRowClick?: (row: T) => void;
+  /** Tick boxes: the keys currently ticked, and what to do when they change. */
+  selected?: Set<string>;
+  onSelectedChange?: (next: Set<string>, rows: T[]) => void;
 }
 
 const cellBase: CSSProperties = {
@@ -45,7 +50,25 @@ export default function DataTable<T>({
   totalPages,
   count,
   onPageChange,
+  onRowClick,
+  selected,
+  onSelectedChange,
 }: Props<T>) {
+  const selectable = !!(selected && onSelectedChange);
+  const allTicked = selectable && rows.length > 0 && rows.every((r) => selected!.has(rowKey(r)));
+  const toggle = (row: T) => {
+    const next = new Set(selected);
+    const k = rowKey(row);
+    if (next.has(k)) next.delete(k);
+    else next.add(k);
+    onSelectedChange!(next, rows);
+  };
+  const toggleAll = () => {
+    const next = new Set(selected);
+    rows.forEach((r) => (allTicked ? next.delete(rowKey(r)) : next.add(rowKey(r))));
+    onSelectedChange!(next, rows);
+  };
+  const span = columns.length + (selectable ? 1 : 0);
   const message = error
     ? error
     : loading
@@ -67,6 +90,11 @@ export default function DataTable<T>({
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
+              {selectable && (
+                <th style={{ ...cellBase, width: 36, background: 'var(--color-bg)' }}>
+                  <input type="checkbox" aria-label="Tick everyone on this page" checked={allTicked} onChange={toggleAll} />
+                </th>
+              )}
               {columns.map((col) => (
                 <th
                   key={col.key}
@@ -90,7 +118,7 @@ export default function DataTable<T>({
             {message ? (
               <tr>
                 <td
-                  colSpan={columns.length}
+                  colSpan={span}
                   style={{
                     ...cellBase,
                     textAlign: 'center',
@@ -103,7 +131,17 @@ export default function DataTable<T>({
               </tr>
             ) : (
               rows.map((row) => (
-                <tr key={rowKey(row)}>
+                <tr
+                  key={rowKey(row)}
+                  onClick={onRowClick ? () => onRowClick(row) : undefined}
+                  className={onRowClick ? 'row-clickable' : undefined}
+                  style={{ cursor: onRowClick ? 'pointer' : undefined, background: selected?.has(rowKey(row)) ? 'var(--color-primary-light)' : undefined }}
+                >
+                  {selectable && (
+                    <td style={cellBase} onClick={(e) => e.stopPropagation()}>
+                      <input type="checkbox" aria-label="Tick" checked={selected!.has(rowKey(row))} onChange={() => toggle(row)} />
+                    </td>
+                  )}
                   {columns.map((col) => (
                     <td key={col.key} style={cellBase}>
                       {col.render(row)}

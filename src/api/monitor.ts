@@ -1,3 +1,4 @@
+import type { AxiosResponse } from 'axios';
 import client from './client';
 
 /**
@@ -76,6 +77,8 @@ export interface MonitorReferrer extends Person {
   points_from_referrals: number;
 }
 
+const USE_MOCK = import.meta.env.VITE_USE_MOCK_DATA === 'true';
+
 /** Drop empty values so the query string carries only real filters. */
 const clean = (filters: Record<string, unknown>) =>
   Object.fromEntries(
@@ -85,22 +88,28 @@ const clean = (filters: Record<string, unknown>) =>
   );
 
 /** Extra filters: `is_online` (true/false), `driver_type`. */
-export const getMonitorDrivers = (filters: ListParams = {}) =>
-  client.get<Paginated<MonitorDriver>>('/api/v1/admin/drivers/', {
-    params: clean(filters),
-  });
+export const getMonitorDrivers = async (filters: ListParams = {}) =>
+  USE_MOCK
+    ? ((await (await import('../mocks/accounts')).accountsMock.listDrivers(clean(filters) as ListParams)) as unknown as AxiosResponse<Paginated<MonitorDriver>>)
+    : client.get<Paginated<MonitorDriver>>('/api/v1/admin/drivers/', {
+        params: clean(filters),
+      });
 
 /** Extra filters: `is_online` (true/false). */
-export const getMonitorPassengers = (filters: ListParams = {}) =>
-  client.get<Paginated<MonitorPassenger>>('/api/v1/admin/passengers/', {
-    params: clean(filters),
-  });
+export const getMonitorPassengers = async (filters: ListParams = {}) =>
+  USE_MOCK
+    ? ((await (await import('../mocks/accounts')).accountsMock.listPassengers(clean(filters) as ListParams)) as unknown as AxiosResponse<Paginated<MonitorPassenger>>)
+    : client.get<Paginated<MonitorPassenger>>('/api/v1/admin/passengers/', {
+        params: clean(filters),
+      });
 
 /** Extra filters: `status`, `service_type`. */
-export const getMonitorRides = (filters: ListParams = {}) =>
-  client.get<Paginated<MonitorRide>>('/api/v1/admin/rides/', {
-    params: clean(filters),
-  });
+export const getMonitorRides = async (filters: ListParams = {}) =>
+  USE_MOCK
+    ? ((await (await import('../mocks/records')).recordsMock.listRides(clean(filters))) as unknown as AxiosResponse<Paginated<MonitorRide>>)
+    : client.get<Paginated<MonitorRide>>('/api/v1/admin/rides/', {
+        params: clean(filters),
+      });
 
 /** Extra filters: `min_referrals`. */
 export const getMonitorReferrals = (filters: ListParams = {}) =>

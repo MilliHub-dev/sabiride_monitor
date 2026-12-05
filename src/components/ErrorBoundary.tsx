@@ -79,7 +79,7 @@ export default class ErrorBoundary extends Component<Props, State> {
                 color: '#fff',
                 fontSize: 14,
                 fontWeight: 600,
-                fontFamily: 'Space Grotesk, sans-serif',
+                fontFamily: 'Outfit, sans-serif',
                 cursor: 'pointer',
                 transition: 'var(--transition)',
               }}

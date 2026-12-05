@@ -92,7 +92,7 @@ export default function DriverSidebar({
                 border: 'none',
                 fontSize: 11,
                 fontWeight: 500,
-                fontFamily: 'Space Grotesk, sans-serif',
+                fontFamily: 'Outfit, sans-serif',
                 cursor: 'pointer',
                 background: filter === value ? 'var(--color-primary)' : 'var(--color-surface-2)',
                 color: filter === value ? '#fff' : 'var(--color-text-secondary)',

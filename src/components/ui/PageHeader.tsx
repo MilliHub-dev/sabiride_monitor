@@ -1,29 +1,18 @@
 interface Props {
-  title: string;
+  /** Kept for call sites; the shell header now shows the page title. */
+  title?: string;
   count?: number;
   noun?: string;
+  /** For nouns that don't just add an s. */
+  plural?: string;
 }
 
-/** Title row shared by the data screens. */
-export default function PageHeader({ title, count, noun }: Props) {
+/** Record count line above a data table. The title lives in the shell header. */
+export default function PageHeader({ count, noun, plural }: Props) {
+  if (count === undefined) return null;
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'baseline',
-        gap: 12,
-        marginBottom: 16,
-      }}
-    >
-      <h1 style={{ fontSize: 22, fontWeight: 600, color: 'var(--color-text-primary)' }}>
-        {title}
-      </h1>
-      {count !== undefined && (
-        <span style={{ fontSize: 13, color: 'var(--color-text-secondary)' }}>
-          {count.toLocaleString()} {noun}
-          {count === 1 ? '' : 's'}
-        </span>
-      )}
-    </div>
+    <p style={{ margin: '0 0 14px', fontSize: 14, color: 'var(--color-text-secondary)' }}>
+      {count.toLocaleString()} {count === 1 ? noun : plural ?? `${noun}s`}
+    </p>
   );
 }

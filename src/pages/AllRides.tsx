@@ -1,5 +1,12 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
+import { errorMessage } from '../api/access';
 import { getMonitorRides, type MonitorRide } from '../api/monitor';
+import { cancelRides, downloadSpreadsheet, listParams } from '../api/records';
+import { HeaderActions } from '../components/layout/HeaderSlot';
+import { PERM, useCan } from '../hooks/useCan';
+import { toast } from '../store/useToastStore';
+import RideDetails from './records/RideDetails';
+import { ReasonModal, useDownload } from './records/shared';
 import { useFilteredList } from '../hooks/useFilteredList';
 import DataTable, { type Column } from '../components/ui/DataTable';
 import FilterBar from '../components/ui/FilterBar';
@@ -46,7 +53,15 @@ const columns: Column<MonitorRide>[] = [
   { key: 'created', header: 'Created', render: (r) => formatDateTime(r.created_at) },
 ];
 
+const FINISHED = ['complete', 'cancel'];
+
 export default function AllRides() {
+  const can = useCan();
+  const canManage = can(PERM.ridesManage);
+  const canExport = can(PERM.export);
+  const [open, setOpen] = useState<string | null>(null);
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [cancelling, setCancelling] = useState(false);
   const fetcher = useCallback(
     (params: Record<string, string | number>) => getMonitorRides(params),
     [],
@@ -56,8 +71,33 @@ export default function AllRides() {
     service_type: 'all',
   });
 
+  const download = useDownload(
+    () => downloadSpreadsheet('rides', listParams(list.filters)),
+    (err) => toast.error(errorMessage(err, 'Could not download the spreadsheet.')),
+  );
+  // Only rides that can still be cancelled are tickable.
+  const onSelectedChange = (next: Set<string>) =>
+    setPicked(new Set([...next].filter((id) => !FINISHED.includes(list.rows.find((r) => r.id === id)?.status ?? ''))));
+
   return (
     <div style={{ padding: 24 }}>
+      <HeaderActions>
+        {canManage && picked.size > 0 && (
+          <>
+            <button className="pill-btn" onClick={() => setPicked(new Set())}>
+              Clear
+            </button>
+            <button className="pill-btn dark" onClick={() => setCancelling(true)}>
+              Cancel {picked.size} selected
+            </button>
+          </>
+        )}
+        {canExport && (
+          <button className="pill-btn" onClick={download.start} disabled={download.busy}>
+            {download.busy ? 'Preparing…' : 'Download spreadsheet'}
+          </button>
+        )}
+      </HeaderActions>
       <PageHeader title="All Rides" count={list.count} noun="ride" />
 
       <FilterBar
@@ -112,7 +152,36 @@ export default function AllRides() {
         totalPages={list.totalPages}
         count={list.count}
         onPageChange={list.setPage}
+        onRowClick={(r) => setOpen(r.id)}
+        selected={canManage ? picked : undefined}
+        onSelectedChange={canManage ? onSelectedChange : undefined}
       />
+
+      {open && <RideDetails rideId={open} onClose={() => setOpen(null)} onChanged={list.reload} />}
+
+      {cancelling && (
+        <ReasonModal
+          title={`Cancel ${picked.size} ride${picked.size === 1 ? '' : 's'}?`}
+          intro="Rides with a driver are cancelled the same way as when the driver cancels. Rides that finish in the meantime are skipped. This can't be undone."
+          hint="Saved in the activity log with your name."
+          confirmLabel={`Cancel ${picked.size} ride${picked.size === 1 ? '' : 's'}`}
+          onClose={() => setCancelling(false)}
+          onConfirm={async (reason) => {
+            try {
+              const res = await cancelRides([...picked], reason);
+              const parts = [`${res.cancelled} cancelled`];
+              if (res.skipped) parts.push(`${res.skipped} already finished`);
+              if (res.failed.length) parts.push(`${res.failed.length} failed`);
+              (res.failed.length ? toast.error : toast.success)(parts.join(', ') + '.');
+              setPicked(new Set());
+              setCancelling(false);
+              list.reload();
+            } catch (err) {
+              toast.error(errorMessage(err));
+            }
+          }}
+        />
+      )}
     </div>
   );
 }

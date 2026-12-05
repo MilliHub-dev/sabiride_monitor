@@ -109,7 +109,7 @@ export default function StreamViewer({ stream, onClose }: Props) {
                 borderRadius: 'var(--border-radius-sm)',
                 color: 'var(--color-text-secondary)',
                 fontSize: 13,
-                fontFamily: 'Space Grotesk, sans-serif',
+                fontFamily: 'Outfit, sans-serif',
                 cursor: 'pointer',
               }}
             >
@@ -225,7 +225,7 @@ export default function StreamViewer({ stream, onClose }: Props) {
               borderRadius: 'var(--border-radius-sm)',
               color: 'var(--color-text-secondary)',
               fontSize: 13,
-              fontFamily: 'Space Grotesk, sans-serif',
+              fontFamily: 'Outfit, sans-serif',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -243,7 +243,7 @@ export default function StreamViewer({ stream, onClose }: Props) {
               borderRadius: 'var(--border-radius-sm)',
               color: 'var(--color-text-secondary)',
               fontSize: 13,
-              fontFamily: 'Space Grotesk, sans-serif',
+              fontFamily: 'Outfit, sans-serif',
               cursor: 'pointer',
             }}
           >

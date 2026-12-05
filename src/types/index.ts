@@ -4,6 +4,10 @@ export interface Admin {
   id: string;
   name: string;
   email: string;
+  isSuperuser?: boolean;
+  role?: { id: string; name: string; is_owner: boolean } | null;
+  /** Admin-panel permission keys (see the server's access/catalog.py). */
+  permissions?: string[];
 }
 
 export interface Location {

@@ -1,3 +1,4 @@
+import { PERM, useCan } from '../../hooks/useCan';
 import { useEffect, useState } from 'react';
 import type { Ride } from '../../types';
 import { formatNaira, formatElapsed } from '../../utils/format';
@@ -73,6 +74,7 @@ function RideCard({
   const [pickupAddress, setPickupAddress] = useState(ride.pickup.address);
   const [destinationAddress, setDestinationAddress] = useState(ride.destination.address);
   const isUrgent = elapsed >= 120;
+  const canAssign = useCan()(PERM.assign);
 
   useEffect(() => {
     const t = setInterval(() => setElapsed((s) => s + 1), 1000);
@@ -174,7 +176,8 @@ function RideCard({
         </span>
       </div>
 
-      {/* Action */}
+      {/* Action - only for roles that may assign drivers */}
+      {canAssign && (
       <button
         onClick={onAssign}
         style={{
@@ -186,7 +189,7 @@ function RideCard({
           color: '#fff',
           fontSize: 13,
           fontWeight: 600,
-          fontFamily: 'Space Grotesk, sans-serif',
+          fontFamily: 'Outfit, sans-serif',
           cursor: 'pointer',
           transition: 'var(--transition)',
         }}
@@ -195,6 +198,7 @@ function RideCard({
       >
         Assign driver →
       </button>
+      )}
     </div>
   );
 }

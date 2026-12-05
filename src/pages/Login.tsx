@@ -79,7 +79,7 @@ export default function Login() {
                 borderRadius: 'var(--border-radius-sm)',
                 color: 'var(--color-text-primary)',
                 fontSize: 14,
-                fontFamily: 'Space Grotesk, sans-serif',
+                fontFamily: 'Outfit, sans-serif',
                 outline: 'none',
                 transition: 'var(--transition)',
               }}
@@ -105,7 +105,7 @@ export default function Login() {
                 borderRadius: 'var(--border-radius-sm)',
                 color: 'var(--color-text-primary)',
                 fontSize: 14,
-                fontFamily: 'Space Grotesk, sans-serif',
+                fontFamily: 'Outfit, sans-serif',
                 outline: 'none',
                 transition: 'var(--transition)',
               }}
@@ -141,7 +141,7 @@ export default function Login() {
               color: '#fff',
               fontSize: 14,
               fontWeight: 600,
-              fontFamily: 'Space Grotesk, sans-serif',
+              fontFamily: 'Outfit, sans-serif',
               cursor: loading ? 'not-allowed' : 'pointer',
               opacity: loading ? 0.75 : 1,
               transition: 'var(--transition)',

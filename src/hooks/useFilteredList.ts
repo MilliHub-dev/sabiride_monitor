@@ -39,6 +39,8 @@ export function useFilteredList<T>(
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // The whole last response, for screens that show extra figures beside the rows.
+  const [lastData, setLastData] = useState<Paginated<T> | null>(null);
 
   // Typing a name should not fire a request per keystroke.
   useEffect(() => {
@@ -58,6 +60,9 @@ export function useFilteredList<T>(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(extraDefaults)]);
 
+  // Bumped by reload() to fetch the same page again after an edit.
+  const [tick, setTick] = useState(0);
+
   const queryKey = useMemo(() => {
     // The live `search` is deliberately excluded — the debounced copy below is
     // what drives the request, so a keystroke alone must not retrigger it.
@@ -65,8 +70,8 @@ export function useFilteredList<T>(
     for (const [key, value] of Object.entries(filters)) {
       if (key !== 'search') rest[key] = value;
     }
-    return JSON.stringify({ ...rest, search: debouncedSearch, page });
-  }, [filters, debouncedSearch, page]);
+    return JSON.stringify({ ...rest, search: debouncedSearch, page, tick });
+  }, [filters, debouncedSearch, page, tick]);
 
   // Guards against a slow early request landing after a faster later one and
   // painting stale rows over fresh ones.
@@ -97,6 +102,7 @@ export function useFilteredList<T>(
         if (cancelled || requestId !== requestRef.current) return;
 
         setRows(data.results ?? []);
+        setLastData(data);
         setCount(data.count ?? 0);
         setTotalPages(data.total_pages ?? 1);
         if (data.facets?.states) setStateOptions(data.facets.states);
@@ -149,5 +155,7 @@ export function useFilteredList<T>(
     loading,
     error,
     stateOptions,
+    lastData,
+    reload: () => setTick((t) => t + 1),
   };
 }

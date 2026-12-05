@@ -1,3 +1,4 @@
+import { PERM, useCan } from '../hooks/useCan';
 import { useEffect, useState } from 'react';
 import { useDriverStore } from '../store/useDriverStore';
 import { useRideStore } from '../store/useRideStore';
@@ -13,6 +14,7 @@ const NIGERIAN_STATES = [
 ];
 
 export default function Home() {
+  const canAssign = useCan()(PERM.assign);
 
   const drivers = useDriverStore((s) => s.drivers);
   const selectedDriverId = useDriverStore((s) => s.selectedDriverId);
@@ -81,7 +83,7 @@ export default function Home() {
             borderRadius: 'var(--border-radius-sm)',
             color: 'var(--color-text-primary)',
             fontSize: 13,
-            fontFamily: 'Space Grotesk, sans-serif',
+            fontFamily: 'Outfit, sans-serif',
             outline: 'none',
           }}
         />
@@ -95,7 +97,7 @@ export default function Home() {
             borderRadius: 'var(--border-radius-sm)',
             color: selectedState ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
             fontSize: 13,
-            fontFamily: 'Space Grotesk, sans-serif',
+            fontFamily: 'Outfit, sans-serif',
             cursor: 'pointer',
             outline: 'none',
           }}
@@ -183,7 +185,7 @@ export default function Home() {
       </div>
 
       {/* Assign modal */}
-      {assigningRide && (
+      {assigningRide && canAssign && (
         <AssignModal
           ride={assigningRide}
           onClose={() => setAssigningRide(null)}

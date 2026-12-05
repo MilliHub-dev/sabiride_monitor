@@ -40,13 +40,19 @@ export function sendWsAction(action: string, params?: Record<string, unknown>) {
   }
 }
 
-export function useWebSocket() {
+/**
+ * The live dispatch connection. `enabled` is false for roles without live
+ * operations: the server would refuse them, so the panel never asks.
+ */
+export function useWebSocket(enabled = true) {
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const heartbeatRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const driverRefreshRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
+    if (!enabled) return;
+
     function stopHeartbeat() {
       if (heartbeatRef.current) {
         clearInterval(heartbeatRef.current);
@@ -169,7 +175,7 @@ export function useWebSocket() {
       stopDriverRefresh();
       _send = null;
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [enabled]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 function handleMessage(msg: WsMessage) {
@@ -264,13 +270,15 @@ function handleMessage(msg: WsMessage) {
 
     case 'response': {
       const response = msg as { type: 'response'; response_type: string; status: string; message: string; error_code?: string };
-      // Both refusal codes end the session. 4003 ("staff privileges required")
-      // was previously unhandled, so the operator saw nothing while the socket
-      // retried forever behind a page that looked like it was working.
-      if (
+      // 4001 (not signed in) ends the session. 4003 now also means "your role
+      // does not include live operations", which is a normal state for e.g.
+      // Support - stop the live connection but keep the person signed in.
+      if (response.response_type === 'error' && response.error_code === `CONNECTION_REJECTED_${WS_CLOSE_NOT_STAFF}`) {
+        console.warn('[monitor ws] Live operations not available for this role:', response.message);
+        _authFailed = true;
+      } else if (
         response.response_type === 'error' &&
-        (response.error_code === `CONNECTION_REJECTED_${WS_CLOSE_UNAUTHENTICATED}` ||
-          response.error_code === `CONNECTION_REJECTED_${WS_CLOSE_NOT_STAFF}`)
+        response.error_code === `CONNECTION_REJECTED_${WS_CLOSE_UNAUTHENTICATED}`
       ) {
         console.error('[monitor ws] Connection rejected:', response.message);
         _authFailed = true;
