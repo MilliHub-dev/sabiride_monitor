@@ -74,6 +74,12 @@ const CATALOG: CatalogGroup[] = [
       { key: 'agents.manage', label: 'Manage AI agents', description: "Create, change, schedule and chat with AI agents. Their messages still wait for someone with 'Approve messages'.", available: true },
     ],
   },
+  {
+    group: 'Testing',
+    permissions: [
+      { key: 'test_traffic.manage', label: 'Run test traffic', description: 'Staging only: make test accounts, run test rides, set test targets and wipe test data. Does nothing on a server without TEST_DATA_ENABLED.', available: true },
+    ],
+  },
 ];
 
 const ALL = CATALOG.flatMap((g) => g.permissions.map((p) => p.key));

@@ -25,6 +25,7 @@ import Streams from './pages/Streams';
 import IdentityChecks from './pages/IdentityChecks';
 import NotificationHistory from './pages/NotificationHistory';
 import ScheduledTasks from './pages/ScheduledTasks';
+import TestTraffic from './pages/TestTraffic';
 import AppShell from './components/layout/AppShell';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -67,6 +68,7 @@ export default function App() {
             <Route path="messages" element={<Messages />} />
             <Route path="notifications" element={<NotificationHistory />} />
             <Route path="scheduled-tasks" element={<ScheduledTasks />} />
+            <Route path="test-traffic" element={<TestTraffic />} />
             <Route path="agents" element={<Agents />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

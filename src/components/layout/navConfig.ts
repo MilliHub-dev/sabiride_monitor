@@ -60,6 +60,7 @@ export const navGroups: { title: string; items: NavItem[] }[] = [
     items: [
       { to: '/agents', label: 'AI Agents', icon: 'agents', description: 'Assistants that read the figures, report to the team and draft messages for approval.', perms: [PERM.agents] },
       { to: '/messages', label: 'Messages', icon: 'messages', description: 'Emails, SMS, push notifications and automatic alerts.', perms: [PERM.messagesSend, PERM.messagesApprove] },
+      { to: '/test-traffic', label: 'Test traffic', icon: 'flask', description: 'Test drivers and passengers riding in Abuja and Uyo, with the speed of every step.', perms: [PERM.testTraffic] },
       { to: '/notifications', label: 'Notification history', icon: 'bell', description: "Everything shown in people's app notification list, and who got it.", perms: [PERM.messagesSend, PERM.messagesApprove] },
     ],
   },

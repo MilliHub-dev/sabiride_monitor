@@ -24,6 +24,7 @@ export const PERM = {
   messagesSend: 'messages.send',
   messagesApprove: 'messages.approve',
   agents: 'agents.manage',
+  testTraffic: 'test_traffic.manage',
 } as const;
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK_DATA === 'true';

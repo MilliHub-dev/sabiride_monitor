@@ -13,6 +13,8 @@ export interface ToolInfo {
   label: string;
   kind: 'read' | 'write';
   help: string;
+  /** Test-traffic tools: only people allowed to run test traffic can give them to an agent. */
+  test_data?: boolean;
 }
 
 export interface AgentSettings {
@@ -45,7 +47,7 @@ export interface Agent {
 export type AgentInput = Partial<Pick<Agent, 'name' | 'job' | 'tools' | 'enabled' | 'schedule' | 'hour' | 'minute' | 'weekday'>>;
 
 export interface RunAction {
-  kind: 'message' | 'template' | 'team_email';
+  kind: 'message' | 'template' | 'team_email' | 'test_traffic';
   id: string | null;
   label: string;
   at: string;

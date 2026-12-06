@@ -29,7 +29,7 @@ function ToolStep({ s }: { s: Extract<Step, { type: 'tool' }> }) {
       <button onClick={() => setOpen(!open)} aria-expanded={open} style={{ border: 'none', background: 'none', padding: '2px 0', cursor: 'pointer', color: error ? '#B42318' : 'var(--color-text-secondary)', font: 'inherit', fontSize: 13, display: 'flex', gap: 8, alignItems: 'center' }}>
         <span style={{ width: 7, height: 7, borderRadius: 4, background: error ? '#D92D20' : 'var(--color-primary)', flexShrink: 0 }} />
         <span>
-          {s.tool === 'draft_message' || s.tool === 'save_template' || s.tool === 'email_team_report' ? 'Used' : 'Looked at'} <strong style={{ fontWeight: 600 }}>{s.label}</strong>
+          {['draft_message', 'save_template', 'email_team_report', 'control_test_traffic', 'run_test_rides'].includes(s.tool) ? 'Used' : 'Looked at'} <strong style={{ fontWeight: 600 }}>{s.label}</strong>
           {argText(s.args) && <span style={{ color: 'var(--color-text-muted)' }}> · {argText(s.args)}</span>}
           {error && <span>: didn't work ({error})</span>}
         </span>

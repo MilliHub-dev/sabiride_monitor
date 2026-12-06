@@ -19,7 +19,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 export default function AgentForm({ agent, tools, onSave, onCancel }: { agent?: Agent; tools: ToolInfo[]; onSave: (body: AgentInput) => Promise<void>; onCancel?: () => void }) {
   const [name, setName] = useState(agent?.name ?? '');
   const [job, setJob] = useState(agent?.job ?? '');
-  const [picked, setPicked] = useState<Set<string>>(new Set(agent?.tools ?? tools.filter((t) => t.kind === 'read').map((t) => t.key)));
+  const [picked, setPicked] = useState<Set<string>>(new Set(agent?.tools ?? tools.filter((t) => t.kind === 'read' && !t.test_data).map((t) => t.key)));
   const [schedule, setSchedule] = useState<Schedule>(agent?.schedule ?? 'off');
   const [hour, setHour] = useState(agent?.hour ?? 8);
   const [minute, setMinute] = useState(agent?.minute ?? 0);
@@ -47,6 +47,7 @@ export default function AgentForm({ agent, tools, onSave, onCancel }: { agent?: 
               <input type="checkbox" checked={picked.has(t.key)} onChange={() => flip(t.key)} style={{ marginTop: 3, accentColor: 'var(--color-primary)' }} />
               <span>
                 <span style={{ fontSize: 14, fontWeight: 500 }}>{t.label}</span>
+                {t.test_data && <span style={{ marginLeft: 6, fontSize: 11, padding: '1px 6px', borderRadius: 6, background: '#FEF0C7', color: '#93370D' }}>Test data</span>}
                 <span style={{ display: 'block', fontSize: 12, color: 'var(--color-text-muted)', marginTop: 2 }}>{t.help}</span>
               </span>
             </label>
