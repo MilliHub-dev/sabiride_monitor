@@ -18,7 +18,7 @@ const SPOTS: Record<City, string[]> = {
   uyo: ['Ibom Plaza', 'Itam Market', 'Ewet Housing Estate', 'Oron Road', 'Akpan Andem Market', 'Shelter Afrique'],
 };
 const FULL: [string, string, number][] = [
-  ['driver_login', 'Driver logs in', 180], ['driver_connect', 'Driver connects (websocket)', 140], ['location_update', 'Location update', 45],
+  ['driver_login', 'Driver logs in', 180], ['pay_daily_fee', 'Pays daily fee', 160], ['driver_connect', 'Driver connects (websocket)', 140], ['location_update', 'Location update', 45],
   ['driver_online', 'Driver goes online', 90], ['passenger_login', 'Passenger logs in', 170], ['passenger_connect', 'Passenger connects (websocket)', 130],
   ['location_update', 'Location update', 40], ['estimate_price', 'Price estimate', 820], ['find_match', 'Start search', 110],
   ['driver_gets_request', 'Request reaches driver', 2400], ['send_offer', 'Driver sends offer', 95], ['passenger_gets_offer', 'Offer reaches passenger', 60],
@@ -83,6 +83,7 @@ function latency(period: Period): Latency {
         wallet: { rides: done.filter((r) => r.payment === 'wallet').length, amount: done.filter((r) => r.payment === 'wallet').reduce((a, r) => a + Number(r.fare), 0).toFixed(2) },
         cash: { rides: done.filter((r) => r.payment === 'cash').length, amount: done.filter((r) => r.payment === 'cash').reduce((a, r) => a + Number(r.fare), 0).toFixed(2) },
       },
+      daily_fees: { count: 6, amount: '3000.00' },
       success_rate: Math.round((100 * (done.length - count('failed'))) / Math.max(1, done.length)),
     },
   };

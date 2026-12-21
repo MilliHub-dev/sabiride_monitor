@@ -148,6 +148,7 @@ function LatencyTab() {
             ['Worked as expected', s.success_rate === null ? '-' : `${s.success_rate}%`],
             ['Test money (wallet)', formatNaira(Number(s.money.wallet?.amount ?? 0))],
             ['Test money (cash)', formatNaira(Number(s.money.cash?.amount ?? 0))],
+            ['Daily fees paid', `${formatNaira(Number(s.daily_fees?.amount ?? 0))} · ${s.daily_fees?.count ?? 0} drivers`],
           ].map(([label, value]) => (
             <div key={label as string} className="card" style={{ padding: 14 }}>
               <div style={{ fontSize: 12, color: 'var(--color-text-muted)' }}>{label}</div>

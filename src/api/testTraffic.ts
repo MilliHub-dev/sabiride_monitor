@@ -97,6 +97,7 @@ export interface Latency {
     outcomes: Partial<Record<Outcome, number>>;
     cities: Partial<Record<City, Partial<Record<Outcome, number>>>>;
     money: Partial<Record<'wallet' | 'cash', { rides: number; amount: string }>>;
+    daily_fees?: { count: number; amount: string };
     success_rate: number | null;
   };
 }
