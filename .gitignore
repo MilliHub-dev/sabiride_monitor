@@ -9,12 +9,9 @@ dist
 dist-ssr
 
 # Environment
-.env
-.env.local
 .env.*.local
 
 # Editor
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -22,3 +19,4 @@ dist-ssr
 # Vite
 *.local
 
+config.bat
